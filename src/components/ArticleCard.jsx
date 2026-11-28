@@ -66,6 +66,13 @@ export default function ArticleCard({ article, featured = false }) {
 
 
 
+
+
+
+
+
+
+
 // import { Link } from "react-router-dom";
 // import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 // import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
@@ -79,12 +86,16 @@ export default function ArticleCard({ article, featured = false }) {
 //         to={`/article/${article.slug}/`}
 //         className="relative block h-[200px] overflow-hidden bg-[#e8eff2]"
 //       >
-//         <img
-//           className="h-full w-full object-cover transition duration-500 hover:scale-105"
-//           src={article.image}
-//           alt={article.title}
-//           loading="lazy"
-//         />
+//         {article.image ? (
+//           <img
+//             className="h-full w-full object-cover transition duration-500 hover:scale-105"
+//             src={article.image}
+//             alt={article.title}
+//             loading="lazy"
+//           />
+//         ) : (
+//           <span className="grid h-full w-full place-items-center bg-gradient-to-br from-[#e5f8f5] to-[#edf2ff] text-sm font-bold text-[#079da7]">Global Health Sphere</span>
+//         )}
 //         <span className="absolute bottom-3 left-3 rounded-md bg-white px-3 py-2 text-xs font-extrabold text-[#123c8c]">
 //           {article.category}
 //         </span>
@@ -116,5 +127,7 @@ export default function ArticleCard({ article, featured = false }) {
 //     </article>
 //   );
 // }
+
+
 
 
