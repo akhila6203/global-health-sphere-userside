@@ -18,6 +18,9 @@ import SectionHeading from "../components/SectionHeading";
 import ArticleCard from "../components/ArticleCard";
 import Newsletter from "../components/Newsletter";
 
+import RegionalArticles from "../components/RegionalArticles";
+import HomeCommunityTeaser from "../components/HomeCommunityTeaser";
+
 import { useContent } from "../context/ContentContext";
 import { countries } from "../data/countries";
 
@@ -58,17 +61,17 @@ const container =
 const actionClass =
   "inline-flex items-center gap-2 rounded-lg bg-[#35c94a] px-5 py-2.5 text-sm font-bold text-[#103b4c] transition hover:-translate-y-0.5 hover:bg-[#68df75]";
 
-const countrySymbols = {
-  usa: "🗽",
-  canada: "🍁",
-  "south-africa": "🌍",
-  nigeria: "🦅",
-  kenya: "🦁",
-  india: "🏛️",
-  ghana: "⭐",
-  uk: "🏰",
-  australia: "🦘",
-};
+// const countrySymbols = {
+//   usa: "🗽",
+//   canada: "🍁",
+//   "south-africa": "🌍",
+//   nigeria: "🦅",
+//   kenya: "🦁",
+//   india: "🏛️",
+//   ghana: "⭐",
+//   uk: "🏰",
+//   australia: "🦘",
+// };
 
 const featureCards = [
   {
@@ -290,7 +293,7 @@ export default function HomePage() {
 
       
       {/* 3. EXPLORE HEALTHCARE BY COUNTRY */}
-      <section className="bg-[#f5f9fb] py-16 max-md:py-12">
+      {/* <section className="bg-[#f5f9fb] py-16 max-md:py-12">
         <div className={container}>
           <SectionHeading
   eyebrow="Global healthcare perspectives"
@@ -329,7 +332,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 4. DOCTOR'S OPINIONS */}
       <section className={`${container} py-16 max-md:py-12`}>
@@ -411,7 +414,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. DISEASES AND CONDITIONS */}
+           {/* NEW: articles for the visitor's country */}
+      <RegionalArticles />
       
 {/* 5. DISEASES AND CONDITIONS */}
 {!loading && !error && categories?.length > 0 && (
@@ -647,9 +651,13 @@ export default function HomePage() {
           .
         </p>
       </section>
+
+            {/* NEW: community teaser */}
+      <HomeCommunityTeaser />
     </>
   );
 }
+
 
 
 
@@ -683,9 +691,9 @@ export default function HomePage() {
 // import ArticleCard from "../components/ArticleCard";
 // import Newsletter from "../components/Newsletter";
 
-// import { categories } from "../data/categories";
+// import { useContent } from "../context/ContentContext";
 // import { countries } from "../data/countries";
-// import { articles } from "../data/articles";
+
 
 // const slides = [
 //   {
@@ -766,6 +774,9 @@ export default function HomePage() {
 // ];
 
 // export default function HomePage() {
+
+//   const { articles, categories, loading, error } = useContent();
+  
 //   const [slide, setSlide] = useState(0);
 
 //   const current = slides[slide];
@@ -921,31 +932,36 @@ export default function HomePage() {
 //       </section>
 
 //       {/* 2. LATEST HEALTH ARTICLES */}
-//       <section className={`${container} py-4 max-md:py-6`}>
-//         <div className="mb-2">
-//   <SectionHeading
-//     eyebrow="Latest health insights"
-//     title="Latest Health Articles"
-//   />
 
-//   <div className="mt-2 flex justify-end">
-//     <Link
-//       className="inline-flex items-center gap-1 text-sm font-bold text-[#123c8c] transition hover:text-[#079da7]"
-//       to="/articles/"
-//     >
-//       View All Articles
-//       <ArrowForwardRoundedIcon fontSize="small" />
-//     </Link>
-//   </div>
-// </div>
+// {/* 2. LATEST HEALTH ARTICLES */}
+// {!loading && !error && articles?.length > 0 && (
+//   <section className={`${container} py-4 max-md:py-6`}>
+//     <div className="mb-2">
+//       <SectionHeading
+//         eyebrow="Latest health insights"
+//         title="Latest Health Articles"
+//       />
 
-//         <div className="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
-//           {articles.slice(0, 6).map((article) => (
-//             <ArticleCard key={article.id} article={article} />
-//           ))}
-//         </div>
-//       </section>
+//       <div className="mt-2 flex justify-end">
+//         <Link
+//           className="inline-flex items-center gap-1 text-sm font-bold text-[#123c8c] transition hover:text-[#079da7]"
+//           to="/articles/"
+//         >
+//           View All Articles
+//           <ArrowForwardRoundedIcon fontSize="small" />
+//         </Link>
+//       </div>
+//     </div>
 
+//     <div className="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
+//       {articles.slice(0, 6).map((article) => (
+//         <ArticleCard key={article.id} article={article} />
+//       ))}
+//     </div>
+//   </section>
+// )}
+
+      
 //       {/* 3. EXPLORE HEALTHCARE BY COUNTRY */}
 //       <section className="bg-[#f5f9fb] py-16 max-md:py-12">
 //         <div className={container}>
@@ -1069,46 +1085,51 @@ export default function HomePage() {
 //       </section>
 
 //       {/* 5. DISEASES AND CONDITIONS */}
-//       <section className="bg-[#f5f9fb] py-16 max-md:py-12">
-//         <div className={container}>
-//           <SectionHeading
-//   eyebrow="Understand diseases and conditions"
-//   title="Diseases and Conditions"
-// />
+      
+// {/* 5. DISEASES AND CONDITIONS */}
+// {!loading && !error && categories?.length > 0 && (
+//   <section className="bg-[#f5f9fb] py-16 max-md:py-12">
+//     <div className={container}>
+//       <SectionHeading
+//         eyebrow="Understand diseases and conditions"
+//         title="Diseases and Conditions"
+//       />
 
-// <div className="mb-4 flex justify-end">
-//   <Link
-//     className="inline-flex items-center gap-1 text-sm font-bold text-[#123c8c] transition hover:text-[#079da7]"
-//     to="/health/"
-//   >
-//     Browse All Topics
-//     <ArrowForwardRoundedIcon fontSize="small" />
-//   </Link>
-// </div>
+//       <div className="mb-4 flex justify-end">
+//         <Link
+//           className="inline-flex items-center gap-1 text-sm font-bold text-[#123c8c] transition hover:text-[#079da7]"
+//           to="/health/"
+//         >
+//           Browse All Topics
+//           <ArrowForwardRoundedIcon fontSize="small" />
+//         </Link>
+//       </div>
 
-//           <div className="grid grid-cols-4 gap-5 max-lg:grid-cols-3 max-md:grid-cols-2">
-//             {categories.map((item) => {
-//               const Icon = item.icon;
+//       <div className="grid grid-cols-4 gap-5 max-lg:grid-cols-3 max-md:grid-cols-2">
+//         {categories.slice(0, 12).map((item) => {
+//           const Icon = item.icon;
 
-//               return (
-//                 <Link
-//                   to={`/${item.slug}/`}
-//                   key={item.slug}
-//                   className="group flex min-h-[145px] flex-col items-center justify-center rounded-xl border border-[#e5eef0] bg-white px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#079da7]/50 hover:shadow-[0_10px_25px_rgba(7,157,167,0.10)]"
-//                 >
-//                   <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#e5f8f5] to-[#edf2ff] text-[#079da7] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#079da7] group-hover:text-white">
-//                     {Icon && <Icon sx={{ fontSize: 30 }} />}
-//                   </span>
+//           return (
+//             <Link
+//               to={`/${item.slug}/`}
+//               key={item.slug}
+//               className="group flex min-h-[145px] flex-col items-center justify-center rounded-xl border border-[#e5eef0] bg-white px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#079da7]/50 hover:shadow-[0_10px_25px_rgba(7,157,167,0.10)]"
+//             >
+//               <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-[#e5f8f5] text-[#079da7] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#e5f8f5] group-hover:text-[#079da7]">
+//                 {Icon && <Icon sx={{ fontSize: 30, color: "inherit" }} />}
+//               </span>
 
-//                   <span className="text-[15px] font-extrabold leading-snug text-[#1a2b43] sm:text-base">
-//                     {item.title}
-//                   </span>
-//                 </Link>
-//               );
-//             })}
-//           </div>
-//         </div>
-//       </section>
+//               <span className="text-[15px] font-extrabold leading-snug text-[#1a2b43] sm:text-base">
+//                 {item.title}
+//               </span>
+//             </Link>
+//           );
+//         })}
+//       </div>
+//     </div>
+//   </section>
+// )}
+
 
 //       {/* 6. MEDICAL RESEARCH AND INNOVATION */}
 //       <section className={`${container} py-16 max-md:py-12`}>
@@ -1302,5 +1323,8 @@ export default function HomePage() {
 //     </>
 //   );
 // }
+
+
+
 
 

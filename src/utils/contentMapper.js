@@ -2,6 +2,8 @@ import { API_ORIGIN } from "../api/axios";
 import { categories as fallbackCategories } from "../data/categories";
 import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 
+import { detectCountry } from "./detectCountry";   // ← ADD
+
 const slugify = (value = "") =>
   String(value)
     .normalize("NFKD")
@@ -52,6 +54,35 @@ export function mapApiCategories(rows = [], tree = []) {
     });
 }
 
+
+const mapFaqs = (value) => {
+  let faqs = value;
+
+  // Handle JSON string returned by API
+  if (typeof faqs === "string") {
+    try {
+      faqs = JSON.parse(faqs);
+    } catch {
+      return [];
+    }
+  }
+
+  if (!Array.isArray(faqs)) return [];
+
+  return faqs
+    .filter(
+      (faq) =>
+        faq &&
+        String(faq.question || "").trim() &&
+        String(faq.answer || "").trim()
+    )
+    .map((faq) => ({
+      question: String(faq.question).trim(),
+      answer: String(faq.answer).trim(),
+    }));
+};
+
+
 export function mapApiPost(post, categories = []) {
   const category = categories.find(
     (item) => Number(item.id) === Number(post.root_category_id || post.category_id || post.category)
@@ -82,6 +113,7 @@ export function mapApiPost(post, categories = []) {
     title,
     content: post.content || "",
     excerpt: post.excerpt || plainContent.slice(0, 220),
+    faqs: mapFaqs(post.faqs || post.faqs_json),
     image: makeImageUrl(post.cover || post.image),
     gallery: (Array.isArray(post.gallery) ? post.gallery : [])
   .map(mapGalleryImage)
@@ -98,7 +130,8 @@ export function mapApiPost(post, categories = []) {
     inner_subcategory_id: post.inner_subcategory_id == null ? null : Number(post.inner_subcategory_id),
     tags,
     format: "Health Article",
-    country: "Global",
+    // country: "Global",
+    country: detectCountry(post, tags),
     sourceTypes: [],
     author: post.author_name || "Editorial Team",
     reviewer: "",

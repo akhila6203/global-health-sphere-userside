@@ -35,7 +35,7 @@ export default function ArticleCard({ article, featured = false }) {
         <h3 className="my-3 text-center text-lg font-extrabold leading-snug text-[#172a43] hover:text-[#079da7]">
           <Link to={`/article/${article.slug}/`}>{article.title}</Link>
         </h3>
-        <p className="text-base leading-relaxed text-[#172a43]">
+        <p className="line-clamp-3 text-base leading-relaxed text-[#172a43]">
           {article.excerpt}
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#edf1f3] pt-3 text-xs text-[#52647a]">
@@ -52,15 +52,6 @@ export default function ArticleCard({ article, featured = false }) {
     </article>
   );
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -127,7 +118,5 @@ export default function ArticleCard({ article, featured = false }) {
 //     </article>
 //   );
 // }
-
-
 
 

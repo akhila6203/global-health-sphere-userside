@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { countries } from "../data/countries";
 // import { categories } from "../data/categories";
 import { useContent } from "../context/ContentContext";
-import logo from "../assets/global-health-sphere-logo.png";
+import logo from "../assets/logo1.png";
 
 import FacebookRoundedIcon from "@mui/icons-material/FacebookRounded";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -55,13 +55,13 @@ export default function Footer() {
 
           <Link to="/" aria-label="Global Health Sphere Home">
             <img
-              className="mb-4 h-14 w-56 object-contain object-left"
+              className="mb-2 h-17 w-66 object-contain object-left"
               src={logo}
               alt="Global Health Sphere"
             />
           </Link>
 
-          <p className="max-w-sm text-[15px] min-[1400px]:text-[16px] leading-[1.8] text-white/90">
+          <p className="max-w-sm text-[15px] min-[1400px]:text-[17px] leading-[1.8] text-white/90">
             Health Knowledge. Global Perspectives. Making
             health information easier to understand through
             awareness, articles, research and country-wise

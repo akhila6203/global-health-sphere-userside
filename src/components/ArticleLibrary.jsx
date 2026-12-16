@@ -8,6 +8,9 @@ import useGridColumns from "../hooks/useGridColumns";
 import { useContent } from "../context/ContentContext";
 import { countries } from "../data/countries";
 
+import { useRegion } from "../context/RegionContext";
+import { sortRegionFirst } from "../utils/regionArticles";
+
 const ROWS_PER_PAGE = 4;
 const controlClass =
   "w-full min-w-0 rounded-xl border border-[#dce8ed] bg-white px-4 py-3 text-sm font-semibold text-[#19314d] outline-none transition focus:border-[#079da7] focus:ring-2 focus:ring-[#079da7]/15";
@@ -30,6 +33,8 @@ export default function ArticleLibrary({
   const { articles, categories, loading, error } = useContent();
   const columns = useGridColumns();
 
+    const { region } = useRegion();
+
   const fromUrl = (key, initial) => searchParams.has(key) ? searchParams.get(key) : initial;
   const urlQuery = searchParams.get("q") || "";
   const selectedCategory = lockedCategory ? String(initialCategory) : fromUrl("category", initialCategory);
@@ -48,7 +53,8 @@ export default function ArticleLibrary({
     (item) => String(item.id) === selectedCategory || item.slug === selectedCategory
   );
 
-  const filtered = useMemo(() => {
+  // const filtered = useMemo(() => {
+      const filteredBase = useMemo(() => {
     const q = urlQuery.trim().toLowerCase();
     return articles.filter((article) => {
       if (selectedCategory && Number(article.categoryId) !== Number(
@@ -60,7 +66,10 @@ export default function ArticleLibrary({
         if (subId && article.subcategory_id !== subId && article.inner_subcategory_id !== subId) return false;
       }
 
-      if (country && country !== "Global") return false;
+      // if (country && country !== "Global") return false;
+      if (country === "Global"
+        ? article.country !== "Global"
+        : country && article.country !== country && article.country !== "Global") return false;
       // The current news_posts schema has no country/source columns. Do not hide
       // valid published posts when a legacy source filter is selected.
       const searchable = [
@@ -70,6 +79,12 @@ export default function ArticleLibrary({
       return !q || searchable.includes(q);
     });
   }, [articles, categories, urlQuery, selectedCategory, country, subtopic]);
+
+    // visitor's country articles first (only when no search / country filter is active)
+  const filtered = useMemo(
+    () => (region && !urlQuery && !country ? sortRegionFirst(filteredBase, region) : filteredBase),
+    [filteredBase, region, urlQuery, country]
+  );
 
   const visible = filtered.slice(0, shown);
 

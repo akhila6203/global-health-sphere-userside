@@ -5,8 +5,10 @@ import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import DOMPurify from "dompurify";
 import { useContent } from "../context/ContentContext";
 
+
 // Insert gallery images between article paragraphs.
-// Gallery images are distributed after every two paragraphs.
+// Two images appear side by side.
+// A single remaining image appears full width.
 function insertGalleryImages(content, gallery = []) {
   const html = String(content || "");
   const images = Array.isArray(gallery)
@@ -20,6 +22,40 @@ function insertGalleryImages(content, gallery = []) {
   let paragraphCount = 0;
   let imageIndex = 0;
 
+  const createGalleryGroup = () => {
+    const remainingImages = images.slice(
+      imageIndex,
+      imageIndex + 2
+    );
+
+    imageIndex += remainingImages.length;
+
+    const imageItems = remainingImages
+      .map(
+        (image) => `
+          <figure class="${
+            remainingImages.length === 1
+              ? "col-span-2"
+              : ""
+          } !my-0 min-w-0">
+            <img
+              src="${image}"
+              alt="Article gallery image"
+              loading="lazy"
+              class="!my-0 h-64 w-full rounded-xl object-cover"
+            />
+          </figure>
+        `
+      )
+      .join("");
+
+    return `
+      <div class="my-8 grid grid-cols-2 gap-4">
+        ${imageItems}
+      </div>
+    `;
+  };
+
   const parts = html.split(/(<\/p\s*>)/i);
 
   const updatedParts = parts.map((part) => {
@@ -30,49 +66,31 @@ function insertGalleryImages(content, gallery = []) {
         paragraphCount % 2 === 0 &&
         imageIndex < images.length
       ) {
-        const image = images[imageIndex++];
-
-        return `${part}
-          <figure class="article-gallery-image">
-            <img
-              src="${image}"
-              alt="Article gallery image"
-              loading="lazy"
-            />
-          </figure>`;
+        return `${part}${createGalleryGroup()}`;
       }
     }
 
     return part;
   });
 
-  // Display any remaining gallery images at the end of the article.
+  // Display remaining images at the end of the article.
   while (imageIndex < images.length) {
-    const image = images[imageIndex++];
-
-    updatedParts.push(`
-      <figure class="article-gallery-image">
-        <img
-          src="${image}"
-          alt="Article gallery image"
-          loading="lazy"
-        />
-      </figure>
-    `);
+    updatedParts.push(createGalleryGroup());
   }
 
   return updatedParts.join("");
 }
 
+
 export default function ArticleDetailPage() {
   const { slug } = useParams();
 
-  const {
-    articles,
-    loading,
-    error,
-  } = useContent();
-
+ const {
+  articles,
+  categories,
+  loading,
+  error,
+} = useContent();
   const article = articles.find(
     (item) => item.slug === slug
   );
@@ -102,19 +120,33 @@ export default function ArticleDetailPage() {
     .slice(0, 8);
 
   // Get 5 unique health topics from article categories.
-  const healthTopics = [
-    ...new Map(
-      articles
-        .filter((item) => item.category)
-        .map((item) => [
-          item.categorySlug || item.category,
-          {
-            name: item.category,
-            slug: item.categorySlug,
-          },
-        ])
-    ).values(),
-  ].slice(0, 5);
+  // Get all categories from the API.
+const healthTopics = [
+  ...new Map(
+    (categories || [])
+      .filter((item) => item && (item.name || item.title))
+      .map((item) => [
+        item.slug || item.name || item.title,
+        {
+          name: item.name || item.title || item.english_title,
+          slug: item.slug,
+        },
+      ])
+  ).values(),
+].slice(0, 10);
+  // const healthTopics = [
+  //   ...new Map(
+  //     articles
+  //       .filter((item) => item.category)
+  //       .map((item) => [
+  //         item.categorySlug || item.category,
+  //         {
+  //           name: item.category,
+  //           slug: item.categorySlug,
+  //         },
+  //       ])
+  //   ).values(),
+  // ].slice(0, 5);
 
   if (loading) {
     return (
@@ -322,6 +354,47 @@ export default function ArticleDetailPage() {
               __html: articleContent,
             }}
           />
+
+          
+          {/* Frequently Asked Questions */}
+          {Array.isArray(article.faqs) && article.faqs.length > 0 && (
+            <section className="mx-auto mt-12 max-w-4xl">
+              <div className="mb-6">
+                <span className="mb-2 block text-xs font-black uppercase tracking-[.18em] text-[#079da7]">
+                  Common Questions
+                </span>
+
+                <h2 className="text-2xl font-extrabold text-[#123c8c] sm:text-3xl">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+
+              <div className="space-y-3">
+                {article.faqs.map((faq, index) => (
+                  <details
+                    key={index}
+                    className="group overflow-hidden rounded-lg"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-[#eef7f7] px-3 py-2 transition-colors hover:bg-[#e2f1f1] [&::-webkit-details-marker]:hidden">
+                      <span className="text-base font-bold leading-6 text-[#123c8c]">
+                        {faq.question}
+                      </span>
+
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xl font-semibold text-[#079da7]">
+                        <span className="group-open:hidden">+</span>
+                        <span className="hidden group-open:inline">−</span>
+                      </span>
+                    </summary>
+
+                    <div className="bg-[#f8fbfb] px-5 py-4 text-sm leading-7 text-[#52647a]">
+                      {faq.answer}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
         </article>
 
         {/* Right sidebar */}
@@ -330,20 +403,20 @@ export default function ArticleDetailPage() {
           {/* Latest 8 articles */}
           <div className="rounded-xl border border-[#e5edf0] bg-white p-5">
 
-            <span className="mb-2 block text-xs font-black uppercase tracking-[.18em] text-[#079da7]">
-              Recently published
+            <span className="mb-4 block text-xs font-black uppercase tracking-[.18em] text-[#079da7]">
+              Recently published Articles
             </span>
 
-            <h2 className="mb-4 text-xl font-extrabold text-[#123c8c]">
+            {/* <h2 className="mb-4 text-xl font-extrabold text-[#123c8c]">
               Latest Articles
-            </h2>
+            </h2> */}
 
             <div className="space-y-4">
 
               {latestArticles.map((item) => (
                 <Link
                   key={item.id}
-                  to={`/articles/${item.slug}/`}
+                  to={`/article/${item.slug}/`}
                   className="group flex gap-3 border-b border-[#edf1f3] pb-4 last:border-0 last:pb-0"
                 >
                   {item.image && (
@@ -379,7 +452,7 @@ export default function ArticleDetailPage() {
 
             <Link
               to="/articles/"
-              className="mt-5 inline-block text-sm font-bold text-[#079da7] hover:underline"
+              className="mt-5 inline-block text-sm font-bold text-[#123c8c] hover:underline"
             >
               View All Articles →
             </Link>
@@ -388,13 +461,13 @@ export default function ArticleDetailPage() {
           {/* 5 health topics */}
           <div className="rounded-xl border border-[#e5edf0] bg-white p-5">
 
-            <span className="mb-2 block text-xs font-black uppercase tracking-[.18em] text-[#079da7]">
-              Explore categories
+            <span className="mb-4 block text-xs font-black uppercase tracking-[.18em] text-[#079da7]">
+              Explore  Health Topics
             </span>
 
-            <h2 className="mb-4 text-xl font-extrabold text-[#123c8c]">
+            {/* <h2 className="mb-4 text-xl font-extrabold text-[#123c8c]">
               Health Topics
-            </h2>
+            </h2> */}
 
             <div className="space-y-3">
 
@@ -423,7 +496,7 @@ export default function ArticleDetailPage() {
 
             <Link
               to="/health/"
-              className="mt-4 inline-block text-sm font-bold text-[#079da7] hover:underline"
+              className="mt-4 inline-block text-sm font-bold text-[#123c8c] hover:underline"
             >
               View All Topics →
             </Link>

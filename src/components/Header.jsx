@@ -11,13 +11,16 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import HealthAndSafetyRoundedIcon from "@mui/icons-material/HealthAndSafetyRounded";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
-import PublicRoundedIcon from "@mui/icons-material/PublicRounded";
+// import PublicRoundedIcon from "@mui/icons-material/PublicRounded";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import MedicalInformationOutlinedIcon from "@mui/icons-material/MedicalInformationOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
 import { useContent } from "../context/ContentContext";
-import { countries } from "../data/countries";
+// import { countries } from "../data/countries";
+
+// import { HeaderAuthButton, MobileAuthLinks, HeaderRegionChip } from "./HeaderExtras";
+import { HeaderAuthButton, MobileAuthLinks } from "./HeaderExtras";
 
 import logo from "../assets/global-health-sphere-logo.png";
 
@@ -72,10 +75,12 @@ function MegaMenu({ type, closeMenu, topicItems = [] }) {
   const location = useLocation();
 const currentPath = location.pathname.replace(/\/+$/, "") || "/";
   const isTopics = type === "topics";
-  const items = isTopics ? topicItems : countries;
+  // const items = isTopics ? topicItems : countries;
+  const items = topicItems;
 
-const visibleItems =
-  isTopics ? items.slice(0, 10) : items;
+// const visibleItems =
+//   isTopics ? items.slice(0, 10) : items;
+const visibleItems = items.slice(0, 10);
 
 const showViewAll =
   isTopics && items.length > 10;
@@ -113,8 +118,6 @@ const rowCount = Math.min(5, visibleItems.length);
           }}
         >
           {visibleItems.map((item) => {
-            const Icon = item.icon;
-
             return (
               <Link
                 key={item.slug}
@@ -147,16 +150,7 @@ const rowCount = Math.min(5, visibleItems.length);
   }
 `}
               >
-                {isTopics && Icon && (
-                  <span className="
-                    flex h-9 w-9 shrink-0
-                    items-center justify-center
-                    rounded-lg bg-[#e9f6f4]
-                    text-[#079da7]
-                  ">
-                    <Icon sx={{ fontSize: 21 }} />
-                  </span>
-                )}
+                
 
                 <span className="whitespace-nowrap">
                   {item.title || item.name}
@@ -207,9 +201,10 @@ export default function Header() {
       );
     });
 
-  const isResourcesActive =
-    currentPath.startsWith("/phd-resources") ||
-    currentPath.startsWith("/general-resources");
+ const isResourcesActive =
+  currentPath.startsWith("/phd-resources") ||
+  currentPath.startsWith("/general-resources") ||
+  currentPath.startsWith("/resources");
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -319,10 +314,14 @@ export default function Header() {
 
           <div className="relative flex shrink-0 items-center gap-2">
 
-            <span className="hidden items-center gap-1.5 text-[13px] font-semibold md:flex">
+            {/* <span className="hidden items-center gap-1.5 text-[13px] font-semibold md:flex">
+              <HeaderRegionChip />
               <PublicRoundedIcon sx={{ fontSize: 17 }} />
               Global Perspectives
-            </span>
+            </span> */}
+            <span className="hidden items-center gap-1.5 text-[13px] font-semibold md:flex">
+  Global Perspectives
+</span>
 
             <span className="mx-1 hidden h-4 w-px bg-white/30 md:block" />
 
@@ -620,7 +619,8 @@ export default function Header() {
 </NavLink>
 
       <NavLink
-  to="/general-resources/"
+  to="/resources/"
+  end
   onClick={() => setActiveDropdown("")}
   className={({ isActive }) =>
     `${dropdownItemStyle} ${
@@ -630,7 +630,7 @@ export default function Header() {
     }`
   }
 >
-  General Resources
+  Journals Resources
 </NavLink>
     </div>
   )}
@@ -650,7 +650,7 @@ export default function Header() {
         {/* SEARCH AND MOBILE MENU */}
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-
+             <HeaderAuthButton />
           <button
             type="button"
             onClick={() => setSearchOpen(!searchOpen)}
@@ -875,8 +875,6 @@ export default function Header() {
                     All Health Topics
                   </NavLink>
                   {categories.slice(0, 10).map((item) => {
-                    const Icon = item.icon;
-
                     return (
                       <Link
                         key={item.slug}
@@ -889,8 +887,6 @@ export default function Header() {
                               : "text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#087f89]"
                           }`}
                       >
-                        {Icon && <Icon sx={{ fontSize: 20 }} />}
-
                         {item.title}
                       </Link>
                     );
@@ -1025,7 +1021,8 @@ export default function Header() {
 </NavLink>
 
  <NavLink
-  to="/general-resources/"
+  to="/resources/"
+  end
   onClick={closeMobile}
   className={({ isActive }) =>
     `flex items-center rounded-lg px-3 py-3 text-[16px] font-semibold transition-colors ${
@@ -1035,11 +1032,12 @@ export default function Header() {
     }`
   }
 >
-  General Resources
+  Journals Resources
 </NavLink>
 
   </div>
 </details>
+                <MobileAuthLinks closeMobile={closeMobile} />
 
               {/* ABOUT */}
 
@@ -1069,14 +1067,6 @@ export default function Header() {
 
 
 
-
-
-
-
-
-
-
-
 // import { useEffect, useState } from "react";
 // import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -1093,8 +1083,11 @@ export default function Header() {
 // import MedicalInformationOutlinedIcon from "@mui/icons-material/MedicalInformationOutlined";
 // import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
-// import { categories } from "../data/categories";
+// import { useContent } from "../context/ContentContext";
 // import { countries } from "../data/countries";
+
+// import { HeaderAuthButton, MobileAuthLinks, HeaderRegionChip } from "./HeaderExtras";
+
 // import logo from "../assets/global-health-sphere-logo.png";
 
 // /* --------------------------------------------------
@@ -1144,12 +1137,19 @@ export default function Header() {
 //    MEGA DROPDOWN
 // -------------------------------------------------- */
 
-// function MegaMenu({ type, closeMenu }) {
+// function MegaMenu({ type, closeMenu, topicItems = [] }) {
+//   const location = useLocation();
+// const currentPath = location.pathname.replace(/\/+$/, "") || "/";
 //   const isTopics = type === "topics";
-//   const items = isTopics ? categories : countries;
+//   const items = isTopics ? topicItems : countries;
 
-//   // Maximum five rows; remaining items move into new columns.
-//   const rowCount = Math.min(5, items.length);
+// const visibleItems =
+//   isTopics ? items.slice(0, 10) : items;
+
+// const showViewAll =
+//   isTopics && items.length > 10;
+
+// const rowCount = Math.min(5, visibleItems.length);
 
 //   return (
 //     <div
@@ -1181,7 +1181,7 @@ export default function Header() {
 //             gridAutoColumns: "max-content",
 //           }}
 //         >
-//           {items.map((item) => {
+//           {visibleItems.map((item) => {
 //             const Icon = item.icon;
 
 //             return (
@@ -1193,25 +1193,28 @@ export default function Header() {
 //                     : `/countries/${item.slug}/`
 //                 }
 //                 onClick={closeMenu}
-//                 className="
-//                   flex
-//                   min-h-[54px]
-//                   min-w-[250px]
-//                   items-center
-//                   gap-2
-//                   whitespace-nowrap
-//                   rounded-lg
-//                   px-3
-//                   py-2
-//                   text-[16px]
-//                   min-[1400px]:text-[17px]
-//                   min-[1600px]:text-[18px]
-//                   font-semibold
-//                   text-[#263b5b]
-//                   transition-colors
-//                   hover:bg-[#eff8f7]
-//                   hover:text-[#079da7]
-//                 "
+//                 className={`
+//   flex
+//   min-h-[54px]
+//   min-w-[250px]
+//   items-center
+//   gap-2
+//   whitespace-nowrap
+//   rounded-lg
+//   px-3
+//   py-2
+//   text-[16px]
+//   min-[1400px]:text-[17px]
+//   min-[1600px]:text-[18px]
+//   font-semibold
+//   transition-colors
+//   ${
+//     currentPath === `/${item.slug}` ||
+//     currentPath.startsWith(`/${item.slug}/`)
+//       ? "bg-[#eff8f7] text-[#079da7]"
+//       : "text-[#263b5b] hover:bg-[#eff8f7] hover:text-[#079da7]"
+//   }
+// `}
 //               >
 //                 {isTopics && Icon && (
 //                   <span className="
@@ -1231,7 +1234,24 @@ export default function Header() {
 //             );
 //           })}
 //         </div>
-
+//           {showViewAll && (
+//   <Link
+//     to="/health/"
+//     onClick={closeMenu}
+//     className="
+//       mt-3 flex items-center justify-end gap-2
+//       border-t border-[#e9eff2]
+//       px-3 pt-3
+//       text-[15px] font-bold
+//       text-[#079da7]
+//       transition-colors
+//       hover:text-[#123c8c]
+//     "
+//   >
+//     View All
+//     <span aria-hidden="true">→</span>
+//   </Link>
+// )}
 //       </div>
 //     </div>
 //   );
@@ -1240,9 +1260,26 @@ export default function Header() {
 // /* --------------------------------------------------
 //    HEADER COMPONENT
 // -------------------------------------------------- */
-
 // export default function Header() {
 //   const location = useLocation();
+//   const { categories = [] } = useContent();
+
+//   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
+
+//   const isHealthTopicsActive =
+//     currentPath === "/health" ||
+//     categories.some((item) => {
+//       const categoryPath = `/${item.slug}`.replace(/\/+$/, "");
+//       return (
+//         currentPath === categoryPath ||
+//         currentPath.startsWith(`${categoryPath}/`)
+//       );
+//     });
+
+//  const isResourcesActive =
+//   currentPath.startsWith("/phd-resources") ||
+//   currentPath.startsWith("/general-resources") ||
+//   currentPath.startsWith("/resources");
 
 //   const [mobileOpen, setMobileOpen] = useState(false);
 //   const [searchOpen, setSearchOpen] = useState(false);
@@ -1353,6 +1390,7 @@ export default function Header() {
 //           <div className="relative flex shrink-0 items-center gap-2">
 
 //             <span className="hidden items-center gap-1.5 text-[13px] font-semibold md:flex">
+//               <HeaderRegionChip />
 //               <PublicRoundedIcon sx={{ fontSize: 17 }} />
 //               Global Perspectives
 //             </span>
@@ -1502,10 +1540,10 @@ export default function Header() {
 //               onClick={() => setActiveDropdown("")}
 //               aria-expanded={activeDropdown === "topics"}
 //               className={`${navStyle} ${
-//                 activeDropdown === "topics"
-//                   ? "text-[#079da7]"
-//                   : "text-[#263b5b] hover:text-[#079da7]"
-//               }`}
+//   activeDropdown === "topics" || isHealthTopicsActive
+//     ? "text-[#079da7]"
+//     : "text-[#263b5b] hover:text-[#079da7]"
+// }`}
 //             >
 //               Health Topics
 
@@ -1525,6 +1563,7 @@ export default function Header() {
 //               <MegaMenu
 //                 type="topics"
 //                 closeMenu={() => setActiveDropdown("")}
+//                 topicItems={categories}
 //               />
 //             )}
 
@@ -1604,10 +1643,10 @@ export default function Header() {
 //     }
 //     aria-expanded={activeDropdown === "resources"}
 //     className={`${navStyle} ${
-//       activeDropdown === "resources"
-//         ? "text-[#079da7]"
-//         : "text-[#263b5b] hover:text-[#079da7]"
-//     }`}
+//   activeDropdown === "resources" || isResourcesActive
+//     ? "text-[#079da7]"
+//     : "text-[#263b5b] hover:text-[#079da7]"
+// }`}
 //   >
 //     Resources
 
@@ -1637,21 +1676,33 @@ export default function Header() {
 //     shadow-[0_15px_35px_rgba(15,42,82,0.15)]
 //   "
 // >
-//       <Link
-//         to="/phd-resources/"
-//         onClick={() => setActiveDropdown("")}
-//         className={dropdownItemStyle}
-//       >
-//         PhD Resources
-//       </Link>
+//       <NavLink
+//   to="/phd-resources/"
+//   onClick={() => setActiveDropdown("")}
+//   className={({ isActive }) =>
+//     `${dropdownItemStyle} ${
+//       isActive
+//         ? "bg-[#eff8f7] text-[#079da7]"
+//         : ""
+//     }`
+//   }
+// >
+//   PhD Resources
+// </NavLink>
 
-//       <Link
-//         to="/general-resources/"
-//         onClick={() => setActiveDropdown("")}
-//         className={dropdownItemStyle}
-//       >
-//         General Resources
-//       </Link>
+//       <NavLink
+//   to="/resources/"
+//   onClick={() => setActiveDropdown("")}
+//   className={({ isActive }) =>
+//     `${dropdownItemStyle} ${
+//       isActive
+//         ? "bg-[#eff8f7] text-[#079da7]"
+//         : ""
+//     }`
+//   }
+// >
+//   Journals Resources
+// </NavLink>
 //     </div>
 //   )}
 // </div>
@@ -1670,7 +1721,7 @@ export default function Header() {
 //         {/* SEARCH AND MOBILE MENU */}
 
 //         <div className="ml-auto flex shrink-0 items-center gap-2">
-
+//              <HeaderAuthButton />
 //           <button
 //             type="button"
 //             onClick={() => setSearchOpen(!searchOpen)}
@@ -1862,7 +1913,13 @@ export default function Header() {
 
 //               <details className="group border-b border-[#edf1f3]">
 
-//                 <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[16px] font-bold text-[#263b5b]">
+//                 <summary
+//   className={`flex cursor-pointer list-none items-center justify-between py-4 text-[16px] font-bold transition-colors ${
+//     isHealthTopicsActive
+//       ? "text-[#079da7]"
+//       : "text-[#263b5b]"
+//   }`}
+// >
 
 //                   <span className="flex items-center gap-3">
 //                     <HealthAndSafetyRoundedIcon />
@@ -1875,15 +1932,20 @@ export default function Header() {
 
 //                 <div className="grid grid-cols-1 gap-1 pb-3 pl-2">
 
-//                   <Link
+//                   <NavLink
 //                     to="/health/"
 //                     onClick={closeMobile}
-//                     className="flex items-center gap-3 rounded-lg bg-[#eff8f8] px-3 py-3 text-[16px] font-extrabold text-[#087f89]"
+//                     className={({ isActive }) =>
+//                       `flex items-center gap-3 rounded-lg px-3 py-3 text-[16px] font-extrabold ${
+//                         isActive
+//                           ? "bg-[#e9f6f4] text-[#079da7]"
+//                           : "bg-[#eff8f8] text-[#087f89]"
+//                       }`
+//                     }
 //                   >
 //                     All Health Topics
-//                   </Link>
-
-//                   {categories.map((item) => {
+//                   </NavLink>
+//                   {categories.slice(0, 10).map((item) => {
 //                     const Icon = item.icon;
 
 //                     return (
@@ -1891,7 +1953,12 @@ export default function Header() {
 //                         key={item.slug}
 //                         to={`/${item.slug}/`}
 //                         onClick={closeMobile}
-//                         className="flex items-center gap-3 rounded-lg px-3 py-3 text-[16px] font-semibold text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#087f89]"
+//                         className={`flex items-center gap-3 rounded-lg px-3 py-3 text-[16px] font-semibold transition ${
+//                             currentPath === `/${item.slug}` ||
+//                             currentPath.startsWith(`/${item.slug}/`)
+//                               ? "bg-[#eff8f7] text-[#079da7]"
+//                               : "text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#087f89]"
+//                           }`}
 //                       >
 //                         {Icon && <Icon sx={{ fontSize: 20 }} />}
 
@@ -1899,8 +1966,26 @@ export default function Header() {
 //                       </Link>
 //                     );
 //                   })}
+//                    {categories.length > 10 && (
+//   <Link
+//     to="/health/"
+//     onClick={closeMobile}
+//     className="
+//       flex items-center justify-between
+//       rounded-lg bg-[#eff8f8]
+//       px-3 py-3
+//       text-[15px] font-bold
+//       text-[#079da7]
+//       transition hover:bg-[#e2f3f1]
+//     "
+//   >
+//     View All Health Topics
+//     <span aria-hidden="true">→</span>
+//   </Link>
+// )}
 
 //                 </div>
+               
 //               </details>
 
 //               {/* HEALTH NEWS */}
@@ -1908,7 +1993,13 @@ export default function Header() {
 //               <NavLink
 //                 to="/health-news/"
 //                 onClick={closeMobile}
-//                 className="flex items-center gap-3 border-b border-[#edf1f3] py-4 text-[16px] font-bold text-[#263b5b] hover:text-[#079da7]"
+//                 className={({ isActive }) =>
+//   `flex items-center gap-3 border-b border-[#edf1f3] py-4 text-[16px] font-bold transition-colors ${
+//     isActive
+//       ? "text-[#079da7]"
+//       : "text-[#263b5b] hover:text-[#079da7]"
+//   }`
+// }
 //               >
 //                 <ArticleOutlinedIcon />
 //                 Health News
@@ -1954,7 +2045,13 @@ export default function Header() {
 //               <NavLink
 //                 to="/doctors-opinions/"
 //                 onClick={closeMobile}
-//                 className="flex items-center gap-3 border-b border-[#edf1f3] py-4 text-[16px] font-bold text-[#263b5b] hover:text-[#079da7]"
+//                className={({ isActive }) =>
+//   `flex items-center gap-3 border-b border-[#edf1f3] py-4 text-[16px] font-bold transition-colors ${
+//     isActive
+//       ? "text-[#079da7]"
+//       : "text-[#263b5b] hover:text-[#079da7]"
+//   }`
+// }
 //               >
 //                 <MedicalInformationOutlinedIcon />
 //                 Doctor's Opinions
@@ -1966,7 +2063,12 @@ export default function Header() {
 
 // <details className="group border-b border-[#edf1f3]">
 
-//   <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[16px] font-bold text-[#263b5b]">
+//   <summary 
+//   className={`flex cursor-pointer list-none items-center justify-between py-4 text-[16px] font-bold transition-colors ${
+//   isResourcesActive
+//     ? "text-[#079da7]"
+//     : "text-[#263b5b]"
+// }`}>
 
 //     <span className="flex items-center gap-3">
 //       <ScienceOutlinedIcon />
@@ -1979,24 +2081,37 @@ export default function Header() {
 
 //   <div className="grid grid-cols-1 gap-1 pb-3 pl-2">
 
-//     <Link
-//       to="/phd-resources/"
-//       onClick={closeMobile}
-//       className="flex items-center rounded-lg px-3 py-3 text-[16px] font-semibold text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#079da7]"
-//     >
-//       PhD Resources
-//     </Link>
+//     <NavLink
+//   to="/phd-resources/"
+//   onClick={closeMobile}
+//   className={({ isActive }) =>
+//     `flex items-center rounded-lg px-3 py-3 text-[16px] font-semibold transition-colors ${
+//       isActive
+//         ? "bg-[#eff8f7] text-[#079da7]"
+//         : "text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#079da7]"
+//     }`
+//   }
+// >
+//   PhD Resources
+// </NavLink>
 
-//     <Link
-//       to="/general-resources/"
-//       onClick={closeMobile}
-//       className="flex items-center rounded-lg px-3 py-3 text-[16px] font-semibold text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#079da7]"
-//     >
-//       General Resources
-//     </Link>
+//  <NavLink
+//   to="/resources/"
+//   onClick={closeMobile}
+//   className={({ isActive }) =>
+//     `flex items-center rounded-lg px-3 py-3 text-[16px] font-semibold transition-colors ${
+//       isActive
+//         ? "bg-[#eff8f7] text-[#079da7]"
+//         : "text-[#263b5b] hover:bg-[#eff8f8] hover:text-[#079da7]"
+//     }`
+//   }
+// >
+//   Journals Resources
+// </NavLink>
 
 //   </div>
 // </details>
+//                 <MobileAuthLinks closeMobile={closeMobile} />
 
 //               {/* ABOUT */}
 
@@ -2018,4 +2133,9 @@ export default function Header() {
 //     </header>
 //   );
 // }
+
+
+
+
+
 
